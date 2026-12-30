@@ -5,26 +5,31 @@ function App() {
   const [studentName, setStudentName] = useState("");
   const [students, setStudents] = useState([]);
   const [editIndex, setEditIndex] = useState(null);
+  const [error,setError] = useState("");
 
   // Add Student
-  const handleSubmit = (e) => {
-    e.preventDefault();
+ const handleSubmit = (e) => {
+  e.preventDefault();
 
-   if (editIndex !== null) {
-  const updatedStudents = [...students];
+  if (studentName.trim() === "") {
+    setError("Please Enter Student Name!");
+    return;
+  }
 
-  updatedStudents[editIndex] = studentName;
+  setError("");
 
-  setStudents(updatedStudents);
+  if (editIndex !== null) {
+    const updatedStudents = [...students];
+    updatedStudents[editIndex] = studentName;
 
-  setEditIndex(null);
-} else {
-  setStudents([...students, studentName]);
-}
+    setStudents(updatedStudents);
+    setEditIndex(null);
+  } else {
+    setStudents([...students, studentName]);
+  }
 
-setStudentName("");
-  };
-
+  setStudentName("");
+};
   // Delete Student
   const handleDelete = (index) => {
     setStudents(
@@ -46,11 +51,15 @@ setStudentName("");
       <form onSubmit={handleSubmit}>
 
         <input
-          type="text"
-          placeholder="Enter Student Name"
-          value={studentName}
-          onChange={(e) => setStudentName(e.target.value)}
-        />
+           type="text"
+            placeholder="Enter Student Name"
+             value={studentName}
+            onChange={(e) => {
+           setStudentName(e.target.value);
+            setError("");
+              }}
+          />
+          {error && <p>{error}</p>}
 
         <button type="submit">Add Student</button>
 
